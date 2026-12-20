@@ -1,0 +1,2580 @@
+{
+  "provider": "mock-v1",
+  "scenarios": {
+    "A": {
+      "approval": {
+        "approved_at": "2026-12-02T12:00:00Z",
+        "decision_id": "d-1",
+        "expires_at": "2026-12-02T13:00:00Z",
+        "fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+        "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+        "reviewer": "coach",
+        "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+      },
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "evidence_changed",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_stale",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "material_change",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "0d1e1625695aa05e140a40dbe5c228568ca00657f56a2733795fbd090a578af3",
+            "import_version": 2,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "stale",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_conflict",
+          "id": 13,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-2",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 2,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "7d51cc838e15eef0a53cc045f1db2797a5dfbc0213186008754adf0ece6ec431"
+          },
+          "event": "snapshot_created",
+          "id": 14,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-2",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 15,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-2",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 16,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "non_actionable",
+          "decision_id": "d-2",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 17,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "NO_ACTION",
+          "decision_id": "d-2",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "24281a84f529765bad438fdde7dd8728474cb8fd5b6539fef0711698bf2d0c04",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 18,
+          "tenant": "demo"
+        }
+      ],
+      "corrected_volume": 2200.0,
+      "execution": "decision_stale",
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 100.0,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 1
+      },
+      "followup": "NO_ACTION",
+      "initial_volume": 2400.0,
+      "proposal": {
+        "action_id": "increase-load",
+        "action_type": "increase_external_load",
+        "after_kg": 102.5,
+        "before_kg": 100.0
+      },
+      "state": "STALE"
+    },
+    "B": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "execution_committed",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_applied",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "approved_action",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "plan_version_change",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "applied",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": 2,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": "c579d6638fa734cf744bc4f87464b162e0c266b0a89ef3bcdff2a16bce8249a9",
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_success",
+          "id": 13,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 14,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "original_receipt",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "idempotent_replay",
+          "id": 15,
+          "tenant": "demo"
+        }
+      ],
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 102.5,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 2
+      },
+      "receipt": {
+        "actor": "coach",
+        "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+        "decision_id": "d-1",
+        "executed_at": "2026-12-02T12:00:00Z",
+        "idempotency_key": "execution-1",
+        "plan": {
+          "athlete": "athlete-01",
+          "exercise": "back-squat",
+          "load_kg": 102.5,
+          "reps": 8,
+          "session": "future-session-02",
+          "sets": 3,
+          "tenant": "demo",
+          "version": 2
+        },
+        "prior_version": 1,
+        "request_fingerprint": "c579d6638fa734cf744bc4f87464b162e0c266b0a89ef3bcdff2a16bce8249a9"
+      },
+      "replay_identical": true,
+      "state": "APPLIED"
+    },
+    "C": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "explicit_coach_revision",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": 2,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "plan_version_change",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "plan_changed",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_stale",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "stale",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_conflict",
+          "id": 13,
+          "tenant": "demo"
+        }
+      ],
+      "execution": "decision_stale",
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 97.5,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 2
+      },
+      "state": "STALE"
+    },
+    "D": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "explicit_coach_revision",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": 2,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_version_change",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 2,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "5ed2c1a6eed3a5cb4088e2526f22feb2beb6464f27c198ab5f026480f8aa09f7"
+          },
+          "event": "snapshot_created",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "non_actionable",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "ABSTAINED",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "19673d9dd9695e1544f86533b802a756151a5a43dff3312a27dfc39db4dadb0f",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 8,
+          "tenant": "demo"
+        }
+      ],
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 100.0,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 1
+      },
+      "missing": [
+        "set-3:bar_velocity:estimated"
+      ],
+      "state": "ABSTAINED"
+    },
+    "E": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "invalid_reference",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "non_actionable",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "FAILED_VALIDATION",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "620cbf60f76b25594127cc76229343f6b27914a5315796533b5c2f99ce0018b3",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        }
+      ],
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 100.0,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 1
+      },
+      "reason": "invalid_reference",
+      "state": "FAILED_VALIDATION"
+    },
+    "F": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach-2",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach-2",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "7ac677a31d8a511f0d9f25fb42d88594f29e6c2d2534e929309d1ddd86e0391c",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach-2",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "revoked",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": "coach-2",
+            "snapshot_fingerprint": null
+          },
+          "event": "reviewer_revocation",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "reviewer_revoked",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_stale",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "stale",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_conflict",
+          "id": 13,
+          "tenant": "demo"
+        }
+      ],
+      "execution": "decision_stale",
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 100.0,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 1
+      },
+      "state": "STALE"
+    },
+    "G": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "evidence_changed",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_stale",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "material_change",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "2facf661bf46be81b5f0e190473275f6e7b4e6557c179d4f31008b5d41b26e9f",
+            "import_version": 3,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "older_import",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "0d1e1625695aa05e140a40dbe5c228568ca00657f56a2733795fbd090a578af3",
+            "import_version": 2,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_stale",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 13,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "stale",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_conflict",
+          "id": 14,
+          "tenant": "demo"
+        }
+      ],
+      "execution": "decision_stale",
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 100.0,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 1
+      },
+      "older_import": "stale",
+      "volume": 1600.0
+    },
+    "H": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "execution_committed",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_applied",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "approved_action",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "plan_version_change",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "applied",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": 2,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": "c579d6638fa734cf744bc4f87464b162e0c266b0a89ef3bcdff2a16bce8249a9",
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_success",
+          "id": 13,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 14,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "original_receipt",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "idempotent_replay",
+          "id": 15,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 16,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "original_receipt",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "idempotent_replay",
+          "id": 17,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 18,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "original_receipt",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "idempotent_replay",
+          "id": 19,
+          "tenant": "demo"
+        }
+      ],
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 102.5,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 2
+      },
+      "new_mutations": 1,
+      "receipt": {
+        "actor": "coach",
+        "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+        "decision_id": "d-1",
+        "executed_at": "2026-12-02T12:00:00Z",
+        "idempotency_key": "execution-1",
+        "plan": {
+          "athlete": "athlete-01",
+          "exercise": "back-squat",
+          "load_kg": 102.5,
+          "reps": 8,
+          "session": "future-session-02",
+          "sets": 3,
+          "tenant": "demo",
+          "version": 2
+        },
+        "prior_version": 1,
+        "request_fingerprint": "c579d6638fa734cf744bc4f87464b162e0c266b0a89ef3bcdff2a16bce8249a9"
+      },
+      "replays": 3,
+      "requests": 4
+    },
+    "I": {
+      "audit": [
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "synthetic_seed",
+          "decision_id": null,
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": "33ec2c6024d2a4c40e19e99bd915579ba559c2a1bb6a556492bec43ed094eac3",
+            "import_version": 1,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "evidence_import",
+          "id": 1,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "captured",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": 1,
+            "plan_version": 1,
+            "policy_version": 1,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": "35f25f26d20c15cb8755a782904b92bb00ab79876444afa521df531c0cb6b713"
+          },
+          "event": "snapshot_created",
+          "id": 3,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "started",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_request",
+          "id": 4,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "valid_output",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "reasoning_outcome",
+          "id": 5,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "eligible",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "policy_validation",
+          "id": 6,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "PENDING_APPROVAL",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "proposal_created",
+          "id": 7,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "exact_proposal_approved",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_approved",
+          "id": 8,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "bound",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": "2c71d53f30c27085e2d414f5964083be2043db7ea604ffb9e93ffad530800af8",
+            "request_fingerprint": null,
+            "reviewer": "coach",
+            "snapshot_fingerprint": null
+          },
+          "event": "approval_recorded",
+          "id": 9,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "storage_rollback",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_failure",
+          "id": 10,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "requested",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_attempt",
+          "id": 11,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "execution_committed",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "decision_applied",
+          "id": 12,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "approved_action",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": null,
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": null,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": null,
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "plan_version_change",
+          "id": 13,
+          "tenant": "demo"
+        },
+        {
+          "actor": "coach",
+          "at": "2026-12-02T12:00:00Z",
+          "athlete": "athlete-01",
+          "code": "applied",
+          "decision_id": "d-1",
+          "details": {
+            "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+            "evidence_fingerprint": null,
+            "import_version": null,
+            "plan_version": 2,
+            "policy_version": null,
+            "proposal_fingerprint": null,
+            "request_fingerprint": "c579d6638fa734cf744bc4f87464b162e0c266b0a89ef3bcdff2a16bce8249a9",
+            "reviewer": null,
+            "snapshot_fingerprint": null
+          },
+          "event": "execution_success",
+          "id": 14,
+          "tenant": "demo"
+        }
+      ],
+      "final_plan": {
+        "athlete": "athlete-01",
+        "exercise": "back-squat",
+        "load_kg": 102.5,
+        "reps": 8,
+        "session": "future-session-02",
+        "sets": 3,
+        "tenant": "demo",
+        "version": 2
+      },
+      "retry_receipt": {
+        "actor": "coach",
+        "approval_fingerprint": "882fd310b699c4e48c701b08ba6acadafd861e86d7bb0f4c5a550bc3e0dc9433",
+        "decision_id": "d-1",
+        "executed_at": "2026-12-02T12:00:00Z",
+        "idempotency_key": "execution-1",
+        "plan": {
+          "athlete": "athlete-01",
+          "exercise": "back-squat",
+          "load_kg": 102.5,
+          "reps": 8,
+          "session": "future-session-02",
+          "sets": 3,
+          "tenant": "demo",
+          "version": 2
+        },
+        "prior_version": 1,
+        "request_fingerprint": "c579d6638fa734cf744bc4f87464b162e0c266b0a89ef3bcdff2a16bce8249a9"
+      },
+      "rollback_verified": true
+    }
+  },
+  "synthetic": true
+}

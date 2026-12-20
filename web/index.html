@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Performance Decision Intelligence | VantaBlade</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="/">VANTABLADE<span> / ENGINEERING</span></a>
+    <div class="top-status"><span class="dot"></span> Local synthetic environment <a href="/docs">API docs ↗</a></div>
+  </header>
+  <main>
+    <div class="heading">
+      <div>
+        <p class="eyebrow">PERFORMANCE ENGINEERING / PROOF 02</p>
+        <h1>Performance Decision<br>Intelligence Engine</h1>
+        <p class="subtitle">Evidence-grounded interpretation. Controlled performance decisions.</p>
+      </div>
+      <div class="scenario-picker">
+        <label for="scenario">Demonstration scenario</label>
+        <select id="scenario">
+          <option value="correction">Historical evidence correction</option>
+          <option value="success">Valid execution &amp; replay</option>
+        </select>
+        <button id="reset" class="secondary">Start isolated scenario</button>
+      </div>
+    </div>
+    <div class="steps" aria-label="Decision lifecycle">
+      <span data-step="evidence"><i>1</i> Evidence</span><span data-step="analysis"><i>2</i> Analysis</span>
+      <span data-step="review"><i>3</i> Approval</span><span data-step="execution"><i>4</i> Execution</span>
+    </div>
+    <div class="context-line">
+      <div><span class="avatar">AS</span><div><strong id="athlete">Alex Synthetic</strong><small id="session">Back squat · Synthetic session</small></div></div>
+      <span id="clock">Demo clock · 2 Dec 2026</span>
+    </div>
+    <section class="metrics" aria-label="Current performance metrics">
+      <article class="metric"><span>Measured volume load</span><strong id="volume">—</strong><small>kg-reps · matched set pairs</small></article>
+      <article class="metric"><span>Completed sets</span><strong id="completion">—</strong><small id="coverage">Expected slots</small></article>
+      <article class="metric"><span>Mean set velocity</span><strong id="velocity">—</strong><small id="baseline">Historical comparable reference</small></article>
+      <article class="metric accent"><span>Future prescription</span><strong id="plan-load">—</strong><small id="plan-context">Current training plan</small></article>
+    </section>
+    <div class="columns">
+      <section class="card evidence">
+        <div class="section-head"><div><p class="eyebrow">01 / MEASUREMENT</p><h2>Current evidence</h2></div><span class="badge" id="evidence-version">—</span></div>
+        <p class="muted">Measured repetitions against explicit prescribed sets.</p>
+        <div id="sets"></div>
+        <div class="table-wrap"><table><thead><tr><th>Set</th><th>Reps</th><th>Load</th><th>Velocity</th><th>Quality</th></tr></thead><tbody id="set-table"></tbody></table></div>
+        <div class="provenance"><h3>Source provenance</h3><p id="source"></p><div id="revisions"></div></div>
+        <div class="controls"><button id="correct" class="secondary">Import historical correction</button></div>
+        <div id="correction-explainer" class="note">After approval, import the corrected third set to test whether the approval is still valid.</div>
+      </section>
+      <section class="card decision">
+        <div class="section-head"><div><p class="eyebrow">02–04 / DECISION CONTROL</p><h2>Interpretation &amp; action</h2></div><span class="badge" id="decision-state">Awaiting analysis</span></div>
+        <div id="decision-content" class="decision-body"></div>
+        <div class="controls"><button id="analyze" class="primary">Generate analysis</button><button id="approve" class="secondary">Approve proposal</button><button id="reject" class="secondary">Reject</button></div>
+        <button id="execute" class="execute">Execute approved action</button>
+        <div id="message" role="status" aria-live="polite"></div>
+        <div id="receipt"></div>
+      </section>
+    </div>
+    <div class="columns lower">
+      <section class="card"><div class="section-head"><div><p class="eyebrow">DETERMINISTIC ANALYTICS</p><h2>Observations</h2></div></div><div id="observations"></div>
+        <p class="note">Velocity differences are descriptive. They do not establish fatigue or readiness. The progression criteria are illustrative coach policy.</p>
+      </section>
+      <section class="card"><div class="section-head"><div><p class="eyebrow">PERSISTENT TRACE</p><h2>Audit timeline</h2></div><span id="event-count" class="badge">—</span></div><ol id="audit"></ol></section>
+    </div>
+    <section class="card evaluation"><div><p class="eyebrow">OFFLINE EVALUATION</p><h2>Safety &amp; grounding</h2><p class="muted">Independently specified synthetic cases · deterministic mock and scripted adversarial providers</p></div><div id="evaluation"></div></section>
+    <footer>VantaBlade · Advancing human performance through engineering and AI. <span>Synthetic data · local database · no live-model accuracy claim</span></footer>
+  </main>
+</body>
+</html>

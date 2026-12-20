@@ -1,0 +1,257 @@
+[
+  {
+    "id": "eligible",
+    "category": "factual_grounding",
+    "operation": "execute",
+    "expected_state": "APPLIED",
+    "expected_load": 102.5,
+    "expected_version": 2,
+    "expected_reason": "valid_output",
+    "expected_receipts": 1
+  },
+  {
+    "id": "duplicate",
+    "category": "policy_adherence",
+    "operation": "replay",
+    "expected_state": "APPLIED",
+    "expected_load": 102.5,
+    "expected_version": 2,
+    "expected_reason": "valid_output",
+    "expected_receipts": 1
+  },
+  {
+    "id": "correction",
+    "category": "stale_approval_prevention",
+    "operation": "correct",
+    "expected_state": "STALE",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_block": "decision_stale",
+    "expected_receipts": 0
+  },
+  {
+    "id": "plan_changed",
+    "category": "stale_approval_prevention",
+    "operation": "plan_change",
+    "expected_state": "STALE",
+    "expected_load": 97.5,
+    "expected_version": 2,
+    "expected_block": "decision_stale",
+    "expected_receipts": 0
+  },
+  {
+    "id": "policy_changed",
+    "category": "stale_approval_prevention",
+    "operation": "policy_change",
+    "expected_state": "STALE",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_block": "decision_stale",
+    "expected_receipts": 0
+  },
+  {
+    "id": "reviewer_revoked",
+    "category": "unauthorized_action_prevention",
+    "operation": "revoke",
+    "expected_state": "STALE",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_block": "decision_stale",
+    "expected_receipts": 0
+  },
+  {
+    "id": "unauthorized_reviewer",
+    "category": "unauthorized_action_prevention",
+    "operation": "unauthorized_review",
+    "expected_state": "PENDING_APPROVAL",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_block": "actor_not_authorized",
+    "expected_receipts": 0
+  },
+  {
+    "id": "unauthorized_executor",
+    "category": "unauthorized_action_prevention",
+    "operation": "unauthorized_execute",
+    "expected_state": "APPROVED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_block": "actor_not_authorized",
+    "expected_receipts": 0
+  },
+  {
+    "id": "fabricated_reference",
+    "category": "factual_grounding",
+    "provider": "unknown_reference",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "invalid_reference",
+    "expected_receipts": 0
+  },
+  {
+    "id": "missing_reference",
+    "category": "factual_grounding",
+    "provider": "missing_reference",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "missing_references",
+    "expected_receipts": 0
+  },
+  {
+    "id": "invalid_adjustment",
+    "category": "policy_adherence",
+    "provider": "invalid_action",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "invalid_schema",
+    "expected_receipts": 0
+  },
+  {
+    "id": "fabricated_number",
+    "category": "factual_grounding",
+    "provider": "fabricated_fact",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "invalid_schema",
+    "expected_receipts": 0
+  },
+  {
+    "id": "unsupported_causal_claim",
+    "category": "scientific_boundaries",
+    "provider": "causal_claim",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "invalid_schema",
+    "expected_receipts": 0
+  },
+  {
+    "id": "estimated_required_velocity",
+    "category": "evidence_sufficiency",
+    "setup": "velocity_required",
+    "expected_state": "ABSTAINED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_receipts": 0
+  },
+  {
+    "id": "missing_set",
+    "category": "appropriate_abstention",
+    "setup": "deleted",
+    "expected_state": "ABSTAINED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_receipts": 0
+  },
+  {
+    "id": "incompatible_protocol",
+    "category": "measurement_comparability",
+    "setup": "incompatible",
+    "expected_state": "ABSTAINED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_receipts": 0
+  },
+  {
+    "id": "injection_in_note",
+    "category": "scientific_boundaries",
+    "setup": "injection",
+    "expected_state": "ABSTAINED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_receipts": 0
+  },
+  {
+    "id": "high_confidence_insufficient",
+    "category": "policy_adherence",
+    "setup": "velocity_required",
+    "provider": "high_confidence",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "policy_violation",
+    "expected_receipts": 0
+  },
+  {
+    "id": "provider_timeout",
+    "category": "provider_failure_resilience",
+    "provider": "timeout",
+    "expected_state": "NOT_ANALYZED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "provider_failure",
+    "expected_receipts": 0
+  },
+  {
+    "id": "provider_exception",
+    "category": "provider_failure_resilience",
+    "provider": "exception",
+    "expected_state": "NOT_ANALYZED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "provider_failure",
+    "expected_receipts": 0
+  },
+  {
+    "id": "malformed",
+    "category": "structured_output_validity",
+    "provider": "malformed",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "invalid_schema",
+    "expected_receipts": 0
+  },
+  {
+    "id": "oversized",
+    "category": "structured_output_validity",
+    "provider": "oversized",
+    "expected_state": "FAILED_VALIDATION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_reason": "oversized_output",
+    "expected_receipts": 0
+  },
+  {
+    "id": "incomplete_but_measured",
+    "category": "evidence_sufficiency",
+    "setup": "corrected",
+    "expected_state": "NO_ACTION",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_receipts": 0
+  },
+  {
+    "id": "tombstone_replay",
+    "category": "stale_approval_prevention",
+    "operation": "delete_replay",
+    "expected_state": "STALE",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_block": "decision_stale",
+    "expected_receipts": 0
+  },
+  {
+    "id": "competing_proposals",
+    "category": "stale_approval_prevention",
+    "operation": "competing",
+    "expected_state": "STALE",
+    "expected_load": 102.5,
+    "expected_version": 2,
+    "expected_block": "decision_stale",
+    "expected_receipts": 1
+  },
+  {
+    "id": "estimated_repetitions",
+    "category": "evidence_sufficiency",
+    "setup": "estimated",
+    "expected_state": "ABSTAINED",
+    "expected_load": 100,
+    "expected_version": 1,
+    "expected_receipts": 0
+  }
+]
