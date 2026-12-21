@@ -20,7 +20,7 @@ def load_evidence(name="initial", tenant="demo"):
     return ImportedEvidence.model_validate(body)
 
 
-def seed(engine, tenant="demo"):
+def seed(engine, tenant="demo", sandbox=None):
     athlete = Athlete(tenant=tenant, athlete="athlete-01", name="Alex Synthetic")
     scope = (athlete.tenant, athlete.athlete)
     with engine.store.connection(write=True) as db:
@@ -48,9 +48,9 @@ def seed(engine, tenant="demo"):
             session="future-session-02",
             exercise="back-squat",
             version=1,
-            load_kg=100,
-            reps=8,
-            sets=3,
+            load_kg=sandbox.load_kg if sandbox else 100,
+            reps=sandbox.reps if sandbox else 8,
+            sets=len(sandbox.rows) if sandbox else 3,
         )
         policy = Policy(
             tenant=tenant,
@@ -58,15 +58,15 @@ def seed(engine, tenant="demo"):
             exercise="back-squat",
             version=1,
             permitted_action="increase_external_load",
-            increment_kg=2.5,
-            required_sets=3,
-            required_reps=8,
+            increment_kg=sandbox.increment_kg if sandbox else 2.5,
+            required_sets=plan.sets,
+            required_reps=plan.reps,
             max_evidence_age_days=30,
             expiry_seconds=3600,
             approval_required=True,
             device="rack-1",
             protocol="squat-mean-concentric",
-            require_measured_velocity=False,
+            require_measured_velocity=sandbox.require_velocity if sandbox else False,
         )
         for table, model in (("plan", plan), ("policy", policy)):
             db.execute(
@@ -75,7 +75,12 @@ def seed(engine, tenant="demo"):
             )
             db.execute(f"INSERT INTO {table}_current VALUES(?,?,1)", scope)
         # Seed evidence in this same transaction to avoid exposing an incomplete registry.
-        evidence = load_evidence(tenant=tenant)
+        if sandbox:
+            from engine.sandbox import build_evidence
+
+            evidence = build_evidence(sandbox, tenant)
+        else:
+            evidence = load_evidence(tenant=tenant)
         db.execute(
             "INSERT INTO evidence VALUES(?,?,?,?,?,?)",
             (
@@ -98,8 +103,8 @@ def seed(engine, tenant="demo"):
         )
 
 
-def create_engine(path, clock=None, provider=None, decision_prefix="d"):
+def create_engine(path, clock=None, provider=None, decision_prefix="d", sandbox=None):
     engine = Engine(path, clock=clock, provider=provider, decision_prefix=decision_prefix)
-    seed(engine)
+    seed(engine, sandbox=sandbox)
     seed(engine, "other")
     return engine
