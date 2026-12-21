@@ -125,3 +125,60 @@ def test_provider_cannot_mutate_server_snapshot(engine):
     assert decision.state == "FAILED_VALIDATION"
     assert decision.proposal.reason == "invalid_reference"
     assert "fabricated" not in decision.snapshot.analytics.evidence_ids
+
+
+@pytest.mark.parametrize(
+    "classification,interpretation",
+    [
+        ("ABSTAIN", "analysis_unavailable"),
+        ("NO_CHANGE", "insufficient_evidence"),
+        ("INVESTIGATE", "completion_criteria_unmet"),
+        ("NOT_ANALYZED", "review_context"),
+        ("NO_CHANGE", "completion_criteria_unmet"),
+        ("ABSTAIN", "insufficient_evidence"),
+    ],
+)
+def test_inconsistent_non_actionable_interpretation(engine, classification, interpretation):
+    class Provider(MockProvider):
+        def analyze(self, snapshot):
+            return super().analyze(snapshot).model_dump() | {
+                "classification": classification,
+                "interpretation": interpretation,
+                "action_id": None,
+            }
+
+    # For the final case use an otherwise complete context without missing readings.
+    if interpretation == "insufficient_evidence" and classification == "ABSTAIN":
+        snapshot = engine.read(SCOPE, COACH, "context")
+        from engine.reasoning import validate_output
+
+        clean = snapshot.model_copy(
+            update={"analytics": snapshot.analytics.model_copy(update={"missing": []})}
+        )
+        raw = Provider().analyze(clean)
+        raw["missing_information"] = []
+        with pytest.raises(ValueError, match="unsupported_claim"):
+            validate_output(raw, clean)
+        return
+    engine.provider = Provider()
+    decision = engine.generate(SCOPE, COACH)
+    assert decision.state == "FAILED_VALIDATION"
+    assert decision.proposal.reason == "unsupported_claim"
+    assert decision.proposal.action is None
+    assert engine.read(SCOPE, COACH, "plan").version == 1
+
+
+def test_valid_conservative_review_context(engine):
+    class Provider(MockProvider):
+        def analyze(self, snapshot):
+            return super().analyze(snapshot).model_dump() | {
+                "classification": "INVESTIGATE",
+                "interpretation": "review_context",
+                "action_id": None,
+            }
+
+    engine.provider = Provider()
+    decision = engine.generate(SCOPE, COACH)
+    assert decision.state == "ABSTAINED"
+    assert decision.proposal.action is None
+    assert engine.read(SCOPE, COACH, "plan").version == 1
