@@ -110,3 +110,11 @@ footer { display:flex; justify-content:space-between; gap:20px; color:var(--mute
   .metric { padding:13px; }
   .context-line { align-items:start; gap:10px; }
 }
+
+#active-scenario { color: var(--muted); font-size: 11px; line-height: 1.5; }
+.context-line > .clock-context { display: block; text-align: right; max-width: 340px; }
+.clock-context small { margin-top: 3px; line-height: 1.4; font-size: 11px; }
+@media(max-width: 420px) {
+  .context-line { flex-direction: column; }
+  .context-line > .clock-context { text-align: left; }
+}
