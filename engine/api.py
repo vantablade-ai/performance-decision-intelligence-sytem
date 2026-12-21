@@ -4,6 +4,7 @@ import json
 import sqlite3
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Lock
 from typing import Annotated, Literal
 from uuid import uuid4
 
@@ -30,6 +31,7 @@ from engine.models import (
     TrainingPlan,
 )
 from engine.persistence import DomainError
+from engine.sandbox import SandboxEdit, SandboxStart, build_evidence
 
 ID = Annotated[str, ApiPath(min_length=1, max_length=100, pattern=r"^[A-Za-z0-9_.:-]+$")]
 Limit = Annotated[int, Query(ge=1, le=100)]
@@ -86,6 +88,9 @@ def create_app(path=None, clock=None, provider=None):
     demo_dir = TemporaryDirectory(prefix="pdie-demo-")
     app.state.demo_directory = demo_dir
     app.state.demo_engine = None
+    app.state.demo_instance = None
+    app.state.demo_scenario = None
+    scenario_lock = Lock()
 
     @lru_cache(maxsize=1)
     def base_engine():
@@ -262,8 +267,59 @@ def create_app(path=None, clock=None, provider=None):
             clock=lambda: DEMO_TIME,
             decision_prefix=instance_id,
         )
-        app.state.demo_engine = fresh
+        with scenario_lock:
+            app.state.demo_engine = fresh
+            app.state.demo_instance = instance_id
+            app.state.demo_scenario = scenario
         return {"scenario": scenario, "status": "isolated_synthetic_context"}
+
+    @app.get("/demo/context")
+    def demo_context(actor: Annotated[str, Depends(demo_coach)]):
+        with scenario_lock:
+            return {
+                "scenario": app.state.demo_scenario,
+                "instance_id": app.state.demo_instance,
+            }
+
+    @app.post("/demo/sandbox/start", status_code=201)
+    def sandbox_start(config: SandboxStart, actor: Annotated[str, Depends(demo_coach)]):
+        instance_id = uuid4().hex
+        fresh = create_engine(
+            Path(demo_dir.name) / f"{instance_id}.db",
+            clock=lambda: DEMO_TIME,
+            decision_prefix=instance_id,
+            sandbox=config,
+        )
+        with scenario_lock:
+            app.state.demo_engine = fresh
+            app.state.demo_instance = instance_id
+            app.state.demo_scenario = "sandbox"
+        return {"scenario": "sandbox", "instance_id": instance_id}
+
+    @app.post("/demo/sandbox/evidence")
+    def sandbox_edit(edit: SandboxEdit, actor: Annotated[str, Depends(demo_coach)]):
+        with scenario_lock:
+            if app.state.demo_scenario != "sandbox" or edit.instance_id != app.state.demo_instance:
+                raise DomainError("sandbox_instance_changed")
+            current = engine()
+            prior = current.read(SCOPE, actor, "evidence")
+            if prior.import_version != edit.expected_version:
+                raise DomainError("stale_evidence_version")
+            slots = prior.context.prescribed
+            if len(edit.rows) != len(slots):
+                raise DomainError("start_new_sandbox_to_change_prescription", 400)
+            if len(prior.revisions) + len(edit.rows) > 400:
+                raise DomainError("sandbox_history_limit", 409)
+            policy = current.read(SCOPE, actor, "policy")
+            config = SandboxStart(
+                load_kg=slots[0].load_kg,
+                reps=slots[0].reps,
+                increment_kg=policy.increment_kg,
+                require_velocity=policy.require_measured_velocity,
+                rows=edit.rows,
+            )
+            evidence = build_evidence(config, prior=prior)
+            return current.import_evidence(SCOPE, actor, evidence)
 
     @app.post("/demo/correction", status_code=201)
     def correct(actor: Annotated[str, Depends(demo_coach)]):
