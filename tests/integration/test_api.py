@@ -195,3 +195,63 @@ def test_visual_assets_and_isolated_reset(client):
     assert fresh["proposal"]["decision_id"] != d["proposal"]["decision_id"]
     assert execution(client, review(client, fresh).json()).status_code == 201
     assert client.get("/evaluation").status_code == 200
+
+
+def custom_payload():
+    return {
+        "load_kg": 80,
+        "reps": 5,
+        "increment_kg": 2.5,
+        "require_velocity": True,
+        "rows": [
+            {"load_kg": 80, "reps": 5, "velocity_m_s": 0.7},
+            {"load_kg": 80, "reps": 5, "velocity_m_s": 0.6},
+        ],
+    }
+
+
+def test_custom_sandbox_measurement_revision_invalidates_approval(client):
+    config = custom_payload()
+    assert client.post("/demo/sandbox/start", json=config, headers={}).status_code == 403
+    start = client.post("/demo/sandbox/start", json=config)
+    assert start.status_code == 201
+    instance = start.json()["instance_id"]
+    context = client.get(BASE + "/observations").json()
+    assert context["plan"]["load_kg"] == 80
+    assert context["plan"]["sets"] == 2 and context["plan"]["reps"] == 5
+    assert context["evidence"]["source_repository"] == "local-sandbox"
+    assert context["evidence"]["source_commit"] is None
+    observations = {o["observation_id"]: o["value"] for o in context["analytics"]["observations"]}
+    assert observations["volume-load"] == 800
+    assert observations["mean-set-velocity"] == 0.65
+    assert observations["reference-velocity"] is None
+    d = review(client, proposal(client)).json()
+    edit = {"instance_id": instance, "expected_version": 1, "rows": config["rows"]}
+    edit["rows"][1]["reps"] = 3
+    assert client.post("/demo/sandbox/evidence", json=edit).status_code == 200
+    assert client.post("/demo/sandbox/evidence", json=edit).status_code == 409
+    assert execution(client, d).status_code == 409
+    current = client.get(BASE + "/observations").json()
+    assert current["analytics"]["observations"][0]["value"] == 640
+    assert current["plan"]["load_kg"] == 80 and current["plan"]["version"] == 1
+    assert len(current["evidence"]["revisions"]) == 3
+    assert client.post(BASE + "/decisions").json()["state"] == "NO_ACTION"
+
+
+def test_custom_sandbox_quality_and_isolation(client):
+    config = custom_payload()
+    config["rows"][1]["velocity_quality"] = "estimated"
+    start = client.post("/demo/sandbox/start", json=config)
+    assert start.status_code == 201
+    instance = start.json()["instance_id"]
+    assert client.post(BASE + "/decisions").json()["state"] == "ABSTAINED"
+    context = client.get(BASE + "/observations").json()
+    assert context["analytics"]["sets"][1]["velocity_m_s"] is None
+    assert client.post("/demo/scenarios/success").status_code == 201
+    edit = {"instance_id": instance, "expected_version": 1, "rows": config["rows"]}
+    assert client.post("/demo/sandbox/evidence", json=edit).status_code == 409
+    assert client.get(BASE + "/plan").json()["load_kg"] == 100
+    assert client.get(BASE + "/evidence").json()["source_commit"] is not None
+    d = review(client, proposal(client)).json()
+    assert execution(client, d).status_code == 201
+    assert execution(client, d).status_code == 200
