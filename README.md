@@ -46,7 +46,7 @@ make run
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use **Historical evidence correction**, start an isolated scenario, generate analysis, approve the proposal, import the historical correction and attempt execution. Watch the evidence, decision state, unchanged future plan and audit timeline. Generate a new analysis to inspect the corrected evidence. For the valid scenario, select **Valid execution & replay**, generate, approve, execute and replay. The real backend updates the displayed receipt and version.
 
-The UI displays synthetic athlete session context, measured set completion, volume load and velocity, source revisions, deterministic reference observations, constrained AI interpretation and uncertainty, exact action, approval and proof of execution, audit and actual evaluation summary. All assets are local. The demo uses a fixed synthetic clock for repeatable results.
+The UI displays synthetic athlete session context, measured set completion, volume load and velocity, source revisions, deterministic reference observations, constrained AI interpretation and uncertainty, exact action, approval and proof of execution, audit and actual evaluation summary. All assets are local. The demo uses a visibly labeled fixed synthetic clock for repeatable results; freshness and expiry refer to that clock rather than wall-clock time. The active scenario is distinct from the dropdown selection until the operator starts an isolated scenario.
 
 ## Architecture
 
@@ -72,7 +72,7 @@ flowchart LR
 **Engineering invariants**
 
 - Imported source revisions and local import versions are distinct. Equivalent duplicates and older replay preserve current state. Corrections, authority changes, tombstones and material conflicts invalidate outstanding dependent decisions.
-- Every AI proposal is based on an immutable snapshot of evidence, derived observations, current plan and applicable policy. The provider can choose a bounded option or abstain.
+- Every AI proposal is based on an immutable snapshot of evidence, derived observations, current plan and applicable policy. The provider can choose a bounded option or abstain; classification and interpretation must also be semantically consistent with the deterministic context.
 - Eligibility, factual references and approval authority are validated independently of provider confidence. Required measured evidence, action bounds and exercise/device/protocol compatibility are enforced in code.
 - The coach's explicit approval binds the exact proposal, snapshot, reviewer and expiry. Approval and execution are distinct operations.
 - A serialized SQLite transaction rechecks authorization, current evidence, plan, policy, freshness and idempotency. The plan version, pointer, receipt, APPLIED state and audit commit atomically.
@@ -94,7 +94,7 @@ The increase rule is an illustrative synthetic coach policy. The engine calculat
 | Verification | Local result |
 |---|---:|
 | Ruff lint, formatting, compilation | Passed |
-| pytest | **87 passed, 0 failed, 0 skipped** |
+| pytest (original implementation) | **87 passed, 0 failed, 0 skipped** |
 | Lifecycle scenarios | **9/9** |
 | Independent evaluation | **26/26** |
 | Expected abstentions | **5/5** |
@@ -103,7 +103,7 @@ The increase rule is an illustrative synthetic coach policy. The engine calculat
 | Positive execution cases | **3/3** |
 | Unauthorized plan modifications in evaluation | **0** |
 
-The case manifest independently specifies expected outcomes and asserts actual persisted state. The provider is evaluated in conjunction with deterministic policy and execution controls using mock and adversarial scripted outputs. No live model was evaluated. Regenerated fixtures and JSON reports matched byte-for-byte. API contract tests exercised actual ASGI responses and persisted behavior. Uvicorn started. The package-index and socket restrictions prevented a clean local install and live loopback request, and missing Chromium system libraries prevented browser rendering. Locally installed packages were copied into this repository's own ignored virtualenv for offline verification. The Python 3.11–3.14 CI matrix is configured and has yet to run remotely.
+The case manifest independently specifies expected outcomes and asserts actual persisted state. The provider is evaluated in conjunction with deterministic policy and execution controls using mock and adversarial scripted outputs. No live model was evaluated. Regenerated fixtures and JSON reports matched byte-for-byte. API contract tests exercised actual ASGI responses and persisted behavior. Uvicorn started. The package-index and socket restrictions prevented a clean local install and live loopback request, and missing Chromium system libraries prevented browser rendering. Locally installed packages were copied into this repository's own ignored virtualenv for offline verification. The subsequent [GitHub Actions run #1](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50652768441) passed on Python 3.11–3.14, including fresh dependency installation and committed-output reproducibility. The operator also confirmed dashboard rendering with corrected evidence; full manual interaction remains a separate check. See [current CI history](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions) for the latest refinement results.
 
 [Evaluation methodology and metrics](docs/evaluation.md) · [Actual evaluation results](docs/evaluation-results.json) · [Verification record](docs/verification.md)
 
@@ -118,7 +118,7 @@ Interactive OpenAPI documentation is available at `/docs`. All athlete paths bel
 | GET | `/evidence/history`, `/observations` | Versioned evidence and deterministic current snapshot |
 | GET / POST | `/plan`, `/policy` | Current plan/policy or explicit versioned coach revision |
 | GET | `/plans`, `/policies` | Immutable version histories |
-| POST | `/reviewers/{reviewer}/revoke` | Revoke synthetic reviewer |
+| POST | `/reviewers/{reviewer}/revoke` | Primary coach revokes another reviewer's athlete-scoped assignment |
 | GET / POST | `/decisions` | List or generate decisions |
 | GET | `/decisions/{id}` | Snapshot, proposal, approval, state |
 | POST | `/decisions/{id}/approve` or `/reject` | Human review with proposal fingerprint |
