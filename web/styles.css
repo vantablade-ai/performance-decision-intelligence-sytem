@@ -118,3 +118,34 @@ footer { display:flex; justify-content:space-between; gap:20px; color:var(--mute
   .context-line { flex-direction: column; }
   .context-line > .clock-context { text-align: left; }
 }
+
+.guide { margin-bottom: 16px; display: grid; grid-template-columns: 1fr auto; gap: 12px 24px; align-items: center; }
+.guide p { margin: 8px 0 0; color: var(--muted); line-height: 1.5; }
+.guide-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.guide .next-step { grid-column: 1 / -1; background: var(--accent-light); color: var(--accent); border-radius: 6px; padding: 12px; font-weight: 650; }
+.sandbox { margin-bottom: 16px; }
+.sandbox summary { cursor: pointer; display: flex; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.sandbox summary strong { font-size: 18px; }
+.sandbox summary small { color: var(--muted); }
+.input-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; }
+.input-grid label { display: grid; gap: 6px; font-size: 12px; font-weight: 650; }
+.sandbox input[type=number] { width: 100%; min-width: 75px; font: inherit; padding: 9px; border: 1px solid var(--border); border-radius: 6px; background: white; color: var(--ink); }
+.sandbox select { min-width: 105px; padding: 8px; font-size: 12px; }
+.check-label { display: flex; align-items: center; gap: 8px; margin: 14px 0; }
+.sandbox-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.sandbox-table { margin-top: 8px; }
+.sandbox-table th, .sandbox-table td { white-space: nowrap; }
+.sandbox-table th:first-child, .sandbox-table td:first-child { position: sticky; left: 0; background: var(--surface); }
+.velocity-chart { margin: 18px 0; }
+.velocity-chart .bar-row { grid-template-columns: 110px 1fr 80px; }
+.velocity-chart .fill.reference { background: #73869a; }
+.decision-body .result-explanation { background: var(--accent-light); padding: 12px; border-radius: 6px; color: var(--accent); font-weight: 600; }
+.decision-body .result-explanation.blocked { background: #faeae3; color: var(--red); }
+@media(max-width: 830px) {
+  .guide { grid-template-columns: 1fr; }
+  .input-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 420px) {
+  .guide-actions button { flex: 1 1 100%; }
+  .input-grid { grid-template-columns: 1fr; }
+}
