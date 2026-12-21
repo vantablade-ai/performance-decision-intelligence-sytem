@@ -32,6 +32,7 @@ class SandboxStart(Model):
 
 
 class SandboxEdit(Model):
+    instance_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     expected_version: int = Field(ge=1, le=2147483646)
     rows: Rows
 
