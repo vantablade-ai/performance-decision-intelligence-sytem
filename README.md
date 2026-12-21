@@ -1,10 +1,18 @@
-# Performance Decision Intelligence Engine
+# Performance Decision Intelligence System
 
-**Evidence-grounded AI interpretation and controlled performance decision execution.**
+**AI-assisted performance analytics and coach-reviewed training decisions, grounded in reliable athlete data.**
 
 An approved AI recommendation can become invalid when its underlying athlete evidence changes. A corrected set, an updated coach policy, a different training plan or a revoked reviewer can render a previously reasonable action unsuitable by the time a system attempts to apply it.
 
-The Performance Decision Intelligence Engine is VantaBlade's second domain-specific performance engineering proof. It connects trustworthy performance evidence to deterministic analytics, bounded AI reasoning, human approval and transactional execution with current-context revalidation. The first proof, Performance Data Reliability Engine, addresses whether measurements can be trusted. This proof addresses whether a decision based on those measurements can still be responsibly applied.
+The Performance Decision Intelligence System combines deterministic sports analytics with evidence-grounded AI reasoning to support coach-reviewed training decisions. It checks whether a proposed action remains valid when the underlying measurements, training plan or coaching constraints change. This helps prevent outdated recommendations from becoming unintended changes to an athlete's program.
+
+## Performance data foundation
+
+The [Performance Data Reliability System](https://github.com/vantablade-ai/performance-data-reliability-engine) reconciles athlete measurements and preserves measurement quality, source revisions and provenance. This system consumes reproducible exports of those contracts and independently calculates strength-training observations. Both projects run independently; this is an export-based integration, not a live synchronization service.
+
+## How AI is used
+
+The reasoning provider receives calculated observations, missing information, coaching constraints and eligible options. It returns a structured interpretation, supporting evidence references, uncertainty and a selected option or abstention. Independent software validates the response; a coach authorizes the exact proposal, and execution rechecks current context. The default demo uses a deterministic mock provider. An optional OpenAI adapter implements structured LLM reasoning and is tested with a simulated client; live-model accuracy has not been evaluated.
 
 VantaBlade's mission is advancing human performance through engineering and AI, grounded in performance science. Strength training provides a focused initial domain for demonstrating the engineering lifecycle.
 
@@ -48,17 +56,17 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use **Historical evidence c
 
 ### Interactive training sandbox
 
-Select **Customize training** to open the editor. Set the prescribed weight (0–500 kg), 1–12 sets, 1–100 prescribed repetitions per set, permitted increase and whether all velocities must be measured. Enter the actual load, reps, velocity and measurement quality for every set. **Start new custom scenario** creates an isolated synthetic plan and evidence stream; it does not alter the original Proof 01 exports. Use **Match prescribed load & reps** to populate a fully completed session, then vary individual measurements.
+Select **Customize training** to open the editor. Set the prescribed weight (0–500 kg), 1–12 sets, 1–100 prescribed repetitions per set, permitted increase and whether all velocities must be measured. Enter the actual load, reps, velocity and measurement quality for every set. **Start new custom scenario** creates an isolated synthetic plan and evidence stream; it does not alter the original Performance Data Reliability System exports. Use **Match prescribed load & reps** to populate a fully completed session, then vary individual measurements.
 
 After analysis and approval, edit actual measurements and select **Apply measurement revision**. The backend preserves prior source revisions, recalculates observations and invalidates affected outstanding approvals. Changing prescribed sets, repetitions, weight or policy requires starting another custom scenario. The fixed historical velocity reference is at 100 kg; other loads do not get a fabricated baseline. A revised measurement does not automatically change the training plan.
 
-The UI displays synthetic athlete session context, measured set completion, volume load and velocity, source revisions, deterministic reference observations, constrained AI interpretation and uncertainty, exact action, approval and proof of execution, audit and actual evaluation summary. All assets are local. The demo uses a visibly labeled fixed synthetic clock for repeatable results; freshness and expiry refer to that clock rather than wall-clock time. The active scenario is distinct from the dropdown selection until the operator starts an isolated scenario.
+The UI displays synthetic athlete session context, measured set completion, volume load and velocity, source revisions, deterministic reference observations, constrained AI interpretation and uncertainty, exact action, approval and proof of execution, audit and actual evaluation summary. All assets are local. The demo uses a visibly labeled fixed synthetic clock for repeatable results; freshness and expiry refer to that clock rather than wall-clock time. The active scenario is distinct from the dropdown selection until the user starts an isolated scenario.
 
 ## Architecture
 
 ```mermaid
 flowchart LR
-    E[Proof 01 export] --> V[(Versioned evidence)]
+    E[Reliable athlete data export] --> V[(Versioned evidence)]
     V --> A[Deterministic sports analytics]
     P[Plan and policy versions] --> S[Immutable snapshot]
     A --> S
@@ -89,7 +97,7 @@ See [architecture](docs/architecture.md), [decision lifecycle](docs/decision-lif
 
 ## Performance science and evidence provenance
 
-The integration consumes the actual Proof 01 `Summary`, `MeasurementView`, `CurrentRecord`, `RevisionEntry` and provenance shapes, including source commit, revision, device, protocol, canonical units, measurement quality and authority. Four verified JSON bundles are included. The export script can reproduce them from the actual sibling implementation. Runtime requires only the local fixtures.
+The integration consumes the actual upstream `Summary`, `MeasurementView`, `CurrentRecord`, `RevisionEntry` and provenance shapes, including source commit, revision, device, protocol, canonical units, measurement quality and authority. Four verified JSON bundles are included. The export script can reproduce them from the actual sibling implementation. Runtime requires only the local fixtures.
 
 Volume load is measured external kg × completed repetitions from explicitly associated sets. Completion uses expected prescribed slots, including missing/ambiguous slots. The measured mean concentric set velocity of 0.55 m/s is compared with a 0.57 m/s supplementary reference across three compatible synthetic observations in the preceding 28 days. The estimated third velocity is excluded from the mean. The relative difference is approximately −3.51%. These descriptive observations do not establish physiological fatigue, recovery, readiness or adaptation.
 
@@ -100,7 +108,7 @@ The increase rule is an illustrative synthetic coach policy. The engine calculat
 | Verification | Local result |
 |---|---:|
 | Ruff lint, formatting, compilation | Passed |
-| pytest (original implementation) | **87 passed, 0 failed, 0 skipped** |
+| pytest (interactive release, CI run #27) | **97 passed, 0 failed, 0 skipped** |
 | Lifecycle scenarios | **9/9** |
 | Independent evaluation | **26/26** |
 | Expected abstentions | **5/5** |
@@ -109,7 +117,7 @@ The increase rule is an illustrative synthetic coach policy. The engine calculat
 | Positive execution cases | **3/3** |
 | Unauthorized plan modifications in evaluation | **0** |
 
-The case manifest independently specifies expected outcomes and asserts actual persisted state. The provider is evaluated in conjunction with deterministic policy and execution controls using mock and adversarial scripted outputs. No live model was evaluated. Regenerated fixtures and JSON reports matched byte-for-byte. API contract tests exercised actual ASGI responses and persisted behavior. Uvicorn started. The package-index and socket restrictions prevented a clean local install and live loopback request, and missing Chromium system libraries prevented browser rendering. Locally installed packages were copied into this repository's own ignored virtualenv for offline verification. The subsequent [GitHub Actions run #1](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50652768441) passed on Python 3.11–3.14, including fresh dependency installation and committed-output reproducibility. The operator also confirmed dashboard rendering with corrected evidence; full manual interaction remains a separate check. See [current CI history](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions) for the latest refinement results.
+The case manifest independently specifies expected outcomes and asserts actual persisted state. The provider is evaluated in conjunction with deterministic policy and execution controls using mock and adversarial scripted outputs. No live model was evaluated. Regenerated fixtures and JSON reports matched byte-for-byte. API contract tests exercised actual ASGI responses and persisted behavior. Uvicorn started. The package-index and socket restrictions prevented a clean local install and live loopback request, and missing Chromium system libraries prevented browser rendering. Locally installed packages were copied into this repository's own ignored virtualenv for offline verification. The subsequent [GitHub Actions run #1](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50652768441) passed on Python 3.11–3.14, including fresh dependency installation and committed-output reproducibility. Dashboard rendering was confirmed locally with corrected evidence; full manual interaction of the expanded sandbox remains a separate check. See [interactive release CI run #27](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50718062284) for the successful four-version sandbox verification.
 
 [Evaluation methodology and metrics](docs/evaluation.md) · [Actual evaluation results](docs/evaluation-results.json) · [Verification record](docs/verification.md)
 
@@ -145,14 +153,14 @@ Global routes include `/health`, `/ready`, `/evaluation`, `/` and narrowly scope
 | `make eval` | Independent evaluation and JSON output |
 | `make run` | Uvicorn loopback server with visual demo |
 
-Optional live reasoning is deliberately opt-in. Install `requirements-openai.txt` inside the local virtualenv and configure `PDIE_PROVIDER=openai`, `PDIE_OPENAI_MODEL` and `OPENAI_API_KEY` via the environment only if the operator has separately authorized a live-model run. The mock is the default and mandatory commands use it independently. The real adapter uses structured outputs, strict local validation, a bounded timeout and disabled automatic retries. Live SDK installation and API behavior were not verified here.
+Optional live reasoning is deliberately opt-in. Install `requirements-openai.txt` inside the local virtualenv and configure `PDIE_PROVIDER=openai`, `PDIE_OPENAI_MODEL` and `OPENAI_API_KEY` via the environment only when you intend to run a live model and accept its API costs. The mock is the default and mandatory commands use it independently. The real adapter uses structured outputs, strict local validation, a bounded timeout and disabled automatic retries. Live SDK installation and API behavior were not verified here.
 
 ## Repository organization
 
 ```text
 engine/                 Typed contracts, analytics, policy, reasoning, lifecycle,
                         transactional persistence, API, demo and evaluation
-fixtures/evidence/      Proof 01 exports and supplementary synthetic context
+fixtures/evidence/      Upstream data exports and supplementary synthetic context
 fixtures/evaluations/   Independently specified evaluation cases
 scripts/                Read-only upstream export procedure
 tests/                  Unit, integration and adversarial verification
@@ -161,12 +169,12 @@ docs/                   Architecture, methodology, audit, reports, limitations
 .github/workflows/      Offline verification CI
 ```
 
-## Commercial applicability and scope
+## Industry applications and implementation scope
 
-The engineering mechanisms support bounded integration work for AI coaching platforms, athlete-management software, strength and conditioning platforms, wearable-data products, performance analytics and sports technology providers. Changing athlete context is central to continued decision validity. Commercial relevance is grounded in the operator-supplied [industry context](docs/commercial-context.md), with no customer, partnership or demand claims.
+The engineering mechanisms support bounded integration work for AI coaching platforms, athlete-management software, strength and conditioning platforms, wearable-data products, performance analytics and sports technology providers. Changing athlete context is central to continued decision validity. The [industry context](docs/commercial-context.md) describes related public examples; no customer relationship or measured customer outcome is claimed.
 
 A single local SQLite database and lightweight frontend keep the evidence/approval/execution relationship inspectable and reproducible. Production integration would require authenticated sources, reliable synchronization, real identity and privacy safeguards, migrations, monitoring, regulatory review, load tests and external action reconciliation. The safety guarantee covers current successfully imported evidence and local atomic plan modifications. Unseen source changes are outside that boundary.
 
-This is a synthetic engineering proof with explicit [scientific and production limitations](docs/limitations.md). No clinically validated recommendation, injury prediction, autonomous prescription, real wearable integration, live-model accuracy or scientifically validated performance improvement is claimed.
+This is a synthetic engineering implementation with explicit [scientific and production limitations](docs/limitations.md). No clinically validated recommendation, injury prediction, autonomous prescription, real wearable integration, live-model accuracy or scientifically validated performance improvement is claimed.
 
 [Infrastructure audit](docs/infrastructure-audit.md) · [Complete implementation report](docs/implementation-report.md)
