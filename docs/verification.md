@@ -43,3 +43,7 @@ Original fresh installation and full CI matrix are confirmed by the linked run. 
 ## Focused refinement pass
 
 Added seven interpretation regression cases and one scoped reviewer-administration regression test. The original 87-test local result is retained as historical evidence; the refinement branch's own CI must establish the updated result. The existing 26 evaluation cases and nine lifecycle scenarios remain unchanged. See the [Actions history](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions) for commit-specific verification. No live model calls were made.
+
+## Interactive sandbox refinement
+
+Added two API regression tests covering editable prescriptions, local evidence provenance, correction-driven invalidation, stale edit rejection, estimated velocity abstention, and isolated scenario reset. The original refinement run [#13](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50716312044) passed before the sandbox extension. The extended suite must pass its own commit-specific CI; actual interactive browser rendering remains an operator check.
