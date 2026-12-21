@@ -17,7 +17,7 @@
       <div>
         <p class="eyebrow">PERFORMANCE ENGINEERING / PROOF 02</p>
         <h1>Performance Decision<br>Intelligence Engine</h1>
-        <p class="subtitle">Evidence-grounded interpretation. Controlled performance decisions.</p>
+        <p class="subtitle">Explore how training measurements become a coach-reviewed decision — and what happens when the evidence changes.</p>
       </div>
       <div class="scenario-picker">
         <label for="scenario">Demonstration scenario</label>
@@ -29,6 +29,29 @@
         <small id="active-scenario" aria-live="polite">Current context: saved local session</small>
       </div>
     </div>
+    <section class="card guide">
+      <div><p class="eyebrow">EXPLORE THE ENGINE</p><h2>Try it yourself</h2><p>Start with a guided example, or create your own synthetic squat session. Nothing here prescribes real training.</p></div>
+      <div class="guide-actions"><button id="quick-correction" class="secondary">Try a blocked decision</button><button id="quick-success" class="secondary">Try an approved change</button><button id="quick-custom" class="primary">Customize training</button></div>
+      <p id="next-step" class="next-step" role="status" aria-live="polite">Start an example or generate an analysis of the current evidence.</p>
+    </section>
+    <details id="sandbox-panel" class="card sandbox">
+      <summary><strong>Interactive training sandbox</strong><small>Change the prescription and individual measurements</small></summary>
+      <p class="muted">Start a new isolated scenario to change the prescription. After approval, edit the measured sets and apply a revision to see the decision become stale. Inputs are synthetic; the engine performs the calculations.</p>
+      <form id="sandbox-form">
+        <div class="input-grid">
+          <label>Prescribed weight (kg)<input id="custom-load" type="number" min="0" max="500" step="any" value="100" required></label>
+          <label>Prescribed sets<input id="custom-count" type="number" min="1" max="12" step="1" value="3" required></label>
+          <label>Reps per set<input id="custom-reps" type="number" min="1" max="100" step="1" value="8" required></label>
+          <label>Permitted increase (kg)<input id="custom-increment" type="number" min="0.1" max="10" step="any" value="2.5" required></label>
+        </div>
+        <label class="check-label"><input id="custom-velocity-required" type="checkbox"> Require a measured velocity for every set</label>
+        <div class="sandbox-toolbar"><h3>Actual performance per set</h3><button id="fill-prescription" type="button" class="secondary">Match prescribed load &amp; reps</button></div>
+        <div class="table-wrap sandbox-table"><table><thead><tr><th>Set</th><th>Load (kg)</th><th>Load quality</th><th>Reps</th><th>Rep quality</th><th>Velocity (m/s)</th><th>Velocity quality</th></tr></thead><tbody id="custom-rows"></tbody></table></div>
+        <p class="muted">Measured values contribute to eligible calculations. Estimated and missing values are explicitly distinguished. The historical reference remains at 100 kg; other loads have no comparable reference.</p>
+        <div class="controls"><button id="start-custom" type="button" class="primary">Start new custom scenario</button><button id="apply-custom" type="button" class="secondary" disabled>Apply measurement revision</button></div>
+        <p id="sandbox-status" class="note" aria-live="polite">Create a custom scenario to begin.</p>
+      </form>
+    </details>
     <div class="steps" aria-label="Decision lifecycle">
       <span data-step="evidence"><i>1</i> Evidence</span><span data-step="analysis"><i>2</i> Analysis</span>
       <span data-step="review"><i>3</i> Approval</span><span data-step="execution"><i>4</i> Execution</span>
@@ -38,15 +61,15 @@
       <div class="clock-context"><span id="clock">Fixed synthetic clock · 2 Dec 2026</span><small>Freshness and expiry are evaluated against demo time, not wall-clock time.</small></div>
     </div>
     <section class="metrics" aria-label="Current performance metrics">
-      <article class="metric"><span>Measured volume load</span><strong id="volume">—</strong><small>kg-reps · matched set pairs</small></article>
+      <article class="metric"><span>Training volume</span><strong id="volume">—</strong><small>kg-reps · measured load × reps</small></article>
       <article class="metric"><span>Completed sets</span><strong id="completion">—</strong><small id="coverage">Expected slots</small></article>
       <article class="metric"><span>Mean set velocity</span><strong id="velocity">—</strong><small id="baseline">Historical comparable reference</small></article>
-      <article class="metric accent"><span>Future prescription</span><strong id="plan-load">—</strong><small id="plan-context">Current training plan</small></article>
+      <article class="metric accent"><span>Next-session prescription</span><strong id="plan-load">—</strong><small id="plan-context">Current training plan</small></article>
     </section>
     <div class="columns">
       <section class="card evidence">
         <div class="section-head"><div><p class="eyebrow">01 / MEASUREMENT</p><h2>Current evidence</h2></div><span class="badge" id="evidence-version">—</span></div>
-        <p class="muted">Measured repetitions against explicit prescribed sets.</p>
+        <p class="muted">Actual repetitions versus the historical prescription. A full bar means the repetition target was reached; load and quality also determine completion.</p>
         <div id="sets"></div>
         <div class="table-wrap"><table><thead><tr><th>Set</th><th>Reps</th><th>Load</th><th>Velocity</th><th>Quality</th></tr></thead><tbody id="set-table"></tbody></table></div>
         <div class="provenance"><h3>Source provenance</h3><p id="source"></p><div id="revisions"></div></div>
@@ -56,14 +79,14 @@
       <section class="card decision">
         <div class="section-head"><div><p class="eyebrow">02–04 / DECISION CONTROL</p><h2>Interpretation &amp; action</h2></div><span class="badge" id="decision-state">Awaiting analysis</span></div>
         <div id="decision-content" class="decision-body"></div>
-        <div class="controls"><button id="analyze" class="primary">Generate analysis</button><button id="approve" class="secondary">Approve proposal</button><button id="reject" class="secondary">Reject</button></div>
-        <button id="execute" class="execute">Execute approved action</button>
+        <div class="controls"><button id="analyze" class="primary">1. Analyze evidence</button><button id="approve" class="secondary">2. Approve proposal</button><button id="reject" class="secondary">Reject</button></div>
+        <button id="execute" class="execute">3. Apply approved change</button>
         <div id="message" role="status" aria-live="polite"></div>
         <div id="receipt"></div>
       </section>
     </div>
     <div class="columns lower">
-      <section class="card"><div class="section-head"><div><p class="eyebrow">DETERMINISTIC ANALYTICS</p><h2>Observations</h2></div></div><div id="observations"></div>
+      <section class="card"><div class="section-head"><div><p class="eyebrow">DETERMINISTIC ANALYTICS</p><h2>Observations</h2></div></div><div id="observations"></div><div id="velocity-chart" class="velocity-chart"></div>
         <p class="note">Velocity differences are descriptive. They do not establish fatigue or readiness. The progression criteria are illustrative coach policy.</p>
       </section>
       <section class="card"><div class="section-head"><div><p class="eyebrow">PERSISTENT TRACE</p><h2>Audit timeline</h2></div><span id="event-count" class="badge">—</span></div><ol id="audit"></ol></section>
