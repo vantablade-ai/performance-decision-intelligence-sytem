@@ -1,10 +1,10 @@
-# Performance Decision Intelligence Engine · implementation report
+# Performance Decision Intelligence System · implementation report
 
 **2026-12-20 · local implementation and offline verification**
 
 ## A. Executive summary
 
-Implemented VantaBlade's second domain-specific performance engineering proof in the current private repository. The functioning engine consumes typed actual exports from the Performance Data Reliability Engine, computes explicit deterministic strength-training observations, captures immutable decision contexts, asks a bounded AI provider to interpret or select an option, validates and records proposals, authenticates human review, and revalidates and executes an exact approved action transactionally.
+Implemented a performance decision system combining reliable athlete evidence, deterministic analytics and controlled AI. The functioning engine consumes typed actual exports from the Performance Data Reliability System, computes explicit deterministic strength-training observations, captures immutable decision contexts, asks a bounded AI provider to interpret or select an option, validates and records proposals, authenticates human review, and revalidates and executes an exact approved action transactionally.
 
 The flagship result demonstrates the differentiator. The initial synthetic athlete produces 2,400 kg-reps, the system proposes 100 → 102.5 kg for a future squat session, and the coach approves it. A historical correction changes the third set to six repetitions and volume load to 2,200 kg-reps. Execution is refused as stale, the historical approval is retained, and the plan remains at 100 kg. A separate valid scenario applies the adjustment once and returns its original receipt on replay.
 
@@ -14,7 +14,7 @@ The flagship result demonstrates the differentiator. The initial synthetic athle
 
 | Capability | Implementation |
 |---|---|
-| Upstream integration | Strict imported Proof 01 summary, measurement view, current record, source revision and provenance contracts. Four reproducibly exported synthetic bundles, including correction, tombstone and estimated-repetition variant. |
+| Upstream integration | Strict imported upstream data system summary, measurement view, current record, source revision and provenance contracts. Four reproducibly exported synthetic bundles, including correction, tombstone and estimated-repetition variant. |
 | Evidence versioning | Local import versions, canonical content/import fingerprints, source-revision consistency and ordering, duplicate/stale handling, conflicting-version dispute, tombstone behavior, history and material invalidation. |
 | Performance analytics | Matched measured external volume load, explicit prescribed/observed set completion and coverage, assessed authority/quality, mean and maximum measured set means, compatible individual reference, absolute/relative differences. |
 | Coach policy | Versioned athlete/exercise-scoped external load increase, measured evidence and completion requirements, protocol/device compatibility, freshness, optional measured velocity, bounded increment, expiry and mandatory approval. |
@@ -33,7 +33,7 @@ The flagship result demonstrates the differentiator. The initial synthetic athle
 
 ```mermaid
 flowchart LR
-    U[Proof 01 evidence export + synthetic context] --> I[Typed import]
+    U[upstream data system evidence export + synthetic context] --> I[Typed import]
     I --> E[(Evidence versions)]
     E --> C[Deterministic analysis]
     P[(Plan and policy versions)] --> C
@@ -52,9 +52,9 @@ flowchart LR
 
 `engine/service.py` coordinates the lifecycle. Pure analytics and policy are separated from provider reasoning and persistence. The provider call takes place after the immutable snapshot and request audit commit, outside the database writer transaction. A new transaction validates the current context when persisting a proposal. The final execution transaction rechecks the exact approval, current imported evidence, current plan and policy, reviewer and requester authorization, expiry, eligibility and idempotency. SQLite WAL, foreign keys, ten-second busy timeout, operation-scoped connections, guarded writes and immutable-history triggers enforce the local transaction model.
 
-## D. Existing proof assets inspected
+## D. Related engineering work inspected
 
-All seven requested local repositories were available. The actual inspected commit references are below. No remote repository action occurred.
+All seven related local repositories were available. The actual inspected commit references are below. No remote repository action occurred.
 
 | Repository | Local HEAD |
 |---|---|
@@ -66,13 +66,13 @@ All seven requested local repositories were available. The actual inspected comm
 | signal-to-content-automation-pipeline | `c8323ff5014d5745003e3baff4f95d52a4a4505a` |
 | engineering-portfolio | `bd18ce06eb29c028fa56a6335816e1c32d0cf8ff` |
 
-The first proof's actual models, analytics, ingestion, repository, schema, API, bootstrap, demo, fixtures, architecture, recorded output and verification were inspected closely. The controlled AI proof's models, snapshot, policy, reasoning service, providers, audit repository, schema, architecture and test definitions were inspected. The other proofs supplied source patterns for revision-aware idempotency, transaction and retry control, state transitions, canonical hashes and provenance. See [infrastructure audit](infrastructure-audit.md) for individual paths, findings and pre-existing local worktree context.
+The upstream data system's actual models, analytics, ingestion, repository, schema, API, bootstrap, demo, fixtures, architecture, recorded output and verification were inspected closely. The Controlled AI Decision Pipeline's models, snapshot, policy, reasoning service, providers, audit repository, schema, architecture and test definitions were inspected. The related implementations supplied source patterns for revision-aware idempotency, transaction and retry control, state transitions, canonical hashes and provenance. See [infrastructure audit](infrastructure-audit.md) for individual paths, findings and pre-existing local worktree context.
 
 ## E. Reused engineering patterns
 
 - Strict typed evidence and provider contracts with bounded stable errors.
-- Explicit identity, source revisions, canonical fingerprints and conservative authority selection from Proof 01.
-- Deterministic observations and immutable snapshot content hashing before provider invocation from the controlled AI proof.
+- Explicit identity, source revisions, canonical fingerprints and conservative authority selection from upstream data system.
+- Deterministic observations and immutable snapshot content hashing before provider invocation from the Controlled AI Decision Pipeline.
 - Short-lived SQLite connections, explicit serialized transactions, immutable history and guarded compare-and-update.
 - Request fingerprint/idempotency key, provider interface and deterministic test doubles.
 - Temporary-database demonstration, actual-output JSON artifacts, Ruff/pytest/CI conventions and source-specific audit provenance.
@@ -81,7 +81,7 @@ The first proof's actual models, analytics, ingestion, repository, schema, API, 
 
 The system introduces explicit expected set completion and comparable individual reference context into performance-domain decision making. It maintains an independent, versioned imported-evidence stream while retaining actual upstream revision provenance. AI is constrained to specific coach-authorized options, with a vocabulary separating descriptive interpretation from physiological claims. Human approval is a separately persisted, exact cryptographic content link to the proposal, context and reviewer.
 
-The new capability relative to the earlier controlled AI proof is the continued validity check at execution and the actual local plan-state mutation. Historical corrections, policy change, direct coach revision and authorization revocation can invalidate a previously approved proposal. Concurrent and conflicting approved actions cannot both independently apply a change against the same plan version. A successful new plan version, current pointer, receipt, APPLIED transition and audit event commit together, and an injected failure after version insertion rolls everything back. Historical completion remains durable through later changes.
+The new capability relative to the earlier Controlled AI Decision Pipeline is the continued validity check at execution and the actual local plan-state mutation. Historical corrections, policy change, direct coach revision and authorization revocation can invalidate a previously approved proposal. Concurrent and conflicting approved actions cannot both independently apply a change against the same plan version. A successful new plan version, current pointer, receipt, APPLIED transition and audit event commit together, and an injected failure after version insertion rolls everything back. Historical completion remains durable through later changes.
 
 ## G. Domain methodology and scientific boundaries
 
@@ -153,7 +153,7 @@ New writes return 201, equivalent replay 200, structured refusal 400/401/403/404
 
 ## K. Visual interface
 
-The FastAPI-served interface uses local HTML, CSS and JavaScript with responsive panels, set completion bars, quality-aware table, source references, performance metric cards, versioned plan, deterministic observations, constrained AI interpretation, proposal/review controls and explicit execution/replay controls. It displays the actual backend audit and generated evaluation summary. The correction control imports the actual newer Proof 01 export. Scenario selection allocates a separate synthetic temporary store and preserves the base database. Decisions have unique identities across isolated resets. Every control uses the underlying API and text-safe DOM insertion. Browser asset delivery and API flow are verified, with rendering verification blocked by the local environment.
+The FastAPI-served interface uses local HTML, CSS and JavaScript with responsive panels, set completion bars, quality-aware table, source references, performance metric cards, versioned plan, deterministic observations, constrained AI interpretation, proposal/review controls and explicit execution/replay controls. It displays the actual backend audit and generated evaluation summary. The correction control imports the actual newer upstream data system export. Scenario selection allocates a separate synthetic temporary store and preserves the base database. Decisions have unique identities across isolated resets. Every control uses the underlying API and text-safe DOM insertion. Browser asset delivery and API flow are verified, with rendering verification blocked by the local environment.
 
 ## L. Commands
 
@@ -166,7 +166,7 @@ make eval       # cases and docs/evaluation-results.json
 make run        # http://127.0.0.1:8000
 ```
 
-The repository-local environment is already populated for offline verification in this workspace. Reproduce source export from the same clean Proof 01 commit with `.venv/bin/python scripts/export_evidence.py ../performance-data-reliability-engine`. Optional provider configuration is documented in the README.
+The repository-local environment is already populated for offline verification in this workspace. Reproduce source export from the same clean upstream data system commit with `.venv/bin/python scripts/export_evidence.py ../performance-data-reliability-engine`. Optional provider configuration is documented in the README.
 
 ## M. Repository organization
 
@@ -182,7 +182,7 @@ A synchronous service with a serialized local SQLite writer is inspectable and s
 
 No known failing deterministic test or evaluation case. The local browser could not launch due missing shared libraries and loopback requests were denied by the sandbox. Clean dependency installation was prevented by index access. The configured CI matrix was not run remotely. Optional OpenAI installation and live model behavior were not verified, and real-model accuracy is not claimed. The local safety boundary covers latest successfully imported evidence and local SQLite state. It does not establish external data authenticity or distributed atomicity. The demo excludes clinical recommendations, diagnosis, injury/physiological readiness/fatigue prediction, causal adaptation inference, autonomous prescription, model training, real wearable/customer data, production authentication/deployment/load guarantees and validated performance improvement. See [limitations](limitations.md).
 
-## P. Operator inspection sequence
+## P. Suggested inspection sequence
 
 1. Read the README and run `make demo`. Inspect scenario A's original approval, stale state, 2,200 kg-reps and unchanged plan.
 2. Inspect B, H and I in the generated JSON to understand replay, contention and rollback. Run `make eval` to see all independent case outcomes.
@@ -191,13 +191,13 @@ No known failing deterministic test or evaluation case. The local browser could 
 5. Read `service.py` methods `import_evidence`, `snapshot`, `generate`, `review`, `freshness`, `_execute` and `write_version`. Follow their SQLite constraints in `schema.sql`.
 6. Read lifecycle and adversarial tests, especially barrier races, trigger-driven rollback, authorization and equivalent import behavior.
 7. Run `make run` on a local system that permits loopback/browser access. Step through both isolated scenarios and inspect `/docs`.
-8. Review the scientific limitations and commercial context before any release or external conversation.
+8. Review the scientific limitations and commercial context to understand the implementation scope.
 
-## Q. Commercial applicability
+## Q. Industry applications
 
-This proof demonstrates reliable athlete-data consumption, performance analytics, constrained applied AI, human authorization and evidence-aware decision execution. A bounded engagement might implement similar version-aware review for an athlete-management platform, coaching workflow, strength and conditioning application, wearable integration, sports data product or performance analytics system. Adaptations require the real product's data, policies, scientific methodology, authentication, retention and integration contracts. The operator-supplied industry examples inform the problem category. No customer relationship, funded demand, software defect or partnership is inferred. The implemented work advances VantaBlade's broader goal of improving human performance through engineering and AI.
+This implementation demonstrates reliable athlete-data consumption, performance analytics, constrained applied AI, human authorization and evidence-aware decision execution. Related performance products could implement similar version-aware review for an athlete-management platform, coaching workflow, strength and conditioning application, wearable integration, sports data product or performance analytics system. Adaptations require the real product's data, policies, scientific methodology, authentication, retention and integration contracts. The public industry examples inform the problem category. No customer relationship, funded demand, software defect or partnership is inferred. The implemented work advances VantaBlade's broader goal of improving human performance through engineering and AI.
 
-## R. Important engineering concepts to study
+## R. Engineering concepts
 
 **Evidence versioning.** A source revision belongs to a particular provider record; the local import version orders the full evidence bundle. Source revisions 1, 3 and 4 for set 3 respectively establish the initial, corrected and tombstoned facts. `import_evidence` validates history and prevents a later local import token from rolling back an upstream tombstone. Content identity allows an equivalent higher import version to keep an existing approval valid. Inspect `canonical.py`, `ImportedEvidence` and the evidence/current tables.
 
@@ -224,3 +224,7 @@ This proof demonstrates reliable athlete-data consumption, performance analytics
 ---
 
 Implementation artifacts and documentation are present entirely within this repository. No external deployment, publication, push, sibling modification, real athlete data or paid-model call occurred.
+
+## Subsequent verification and interface refinements
+
+The original implementation results above are historical. Later refinements added stronger interpretation validation, scoped reviewer revocation and an interactive synthetic training sandbox. [CI run #27](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50718062284) passed all four Python versions with 97 tests, nine lifecycle scenarios and 26 offline evaluation cases. Local dashboard rendering was confirmed before the expanded sandbox; full manual interaction with the expanded interface and live-model evaluation remain unverified. See [verification](verification.md) for the current record.
