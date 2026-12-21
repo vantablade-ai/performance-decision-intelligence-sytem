@@ -26,6 +26,7 @@
           <option value="success">Valid execution &amp; replay</option>
         </select>
         <button id="reset" class="secondary">Start isolated scenario</button>
+        <small id="active-scenario" aria-live="polite">Current context: saved local session</small>
       </div>
     </div>
     <div class="steps" aria-label="Decision lifecycle">
@@ -34,7 +35,7 @@
     </div>
     <div class="context-line">
       <div><span class="avatar">AS</span><div><strong id="athlete">Alex Synthetic</strong><small id="session">Back squat · Synthetic session</small></div></div>
-      <span id="clock">Demo clock · 2 Dec 2026</span>
+      <div class="clock-context"><span id="clock">Fixed synthetic clock · 2 Dec 2026</span><small>Freshness and expiry are evaluated against demo time, not wall-clock time.</small></div>
     </div>
     <section class="metrics" aria-label="Current performance metrics">
       <article class="metric"><span>Measured volume load</span><strong id="volume">—</strong><small>kg-reps · matched set pairs</small></article>
@@ -50,7 +51,7 @@
         <div class="table-wrap"><table><thead><tr><th>Set</th><th>Reps</th><th>Load</th><th>Velocity</th><th>Quality</th></tr></thead><tbody id="set-table"></tbody></table></div>
         <div class="provenance"><h3>Source provenance</h3><p id="source"></p><div id="revisions"></div></div>
         <div class="controls"><button id="correct" class="secondary">Import historical correction</button></div>
-        <div id="correction-explainer" class="note">After approval, import the corrected third set to test whether the approval is still valid.</div>
+        <div id="correction-explainer" class="note">Start an isolated scenario for a fresh plan and evidence. In the correction scenario, import the corrected third set after approval.</div>
       </section>
       <section class="card decision">
         <div class="section-head"><div><p class="eyebrow">02–04 / DECISION CONTROL</p><h2>Interpretation &amp; action</h2></div><span class="badge" id="decision-state">Awaiting analysis</span></div>
