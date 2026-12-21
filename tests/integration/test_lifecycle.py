@@ -222,3 +222,22 @@ def test_revoked_approver_rechecked_at_execution(engine):
         execute(engine, d)
     assert state(engine, d) == "STALE"
     assert plan(engine).version == 1
+
+
+def test_reviewer_revocation_is_primary_coach_only_and_athlete_scoped(engine):
+    d = approve(engine, actor=SECOND)
+    with engine.store.connection(write=True) as db:
+        db.execute("INSERT INTO athletes VALUES('demo','athlete-02','Second synthetic athlete')")
+        db.execute("INSERT INTO assignments VALUES('demo','athlete-02',?)", (SECOND,))
+    for actor, target in ((SECOND, COACH), (COACH, COACH)):
+        with pytest.raises(DomainError, match="revocation_not_authorized"):
+            engine.revoke(SCOPE, actor, target)
+    assert state(engine, d) == "APPROVED"
+    engine.revoke(SCOPE, COACH, SECOND)
+    assert state(engine, d) == "STALE"
+    with pytest.raises(DomainError, match="actor_not_authorized"):
+        engine.read(SCOPE, SECOND, "athlete")
+    assert engine.read(("demo", "athlete-02"), SECOND, "athlete")["athlete"] == "athlete-02"
+    assert engine.read(("other", "athlete-01"), SECOND, "athlete")["tenant"] == "other"
+    assert stored(engine, d).approval == d.approval
+    assert plan(engine).version == 1
