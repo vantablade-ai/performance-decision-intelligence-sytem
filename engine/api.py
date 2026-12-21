@@ -80,7 +80,7 @@ def create_app(path=None, clock=None, provider=None):
     from functools import lru_cache
 
     app = FastAPI(
-        title="Performance Decision Intelligence Engine",
+        title="Performance Decision Intelligence System",
         version="1.0.0",
         description="Synthetic strength-training decision lifecycle.",
     )
