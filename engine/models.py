@@ -217,10 +217,10 @@ def unique(values):
 
 
 class ImportedEvidence(Model):
-    source_repository: Literal["vantablade-ai/performance-data-reliability-engine"]
-    source_commit: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
-    contract_version: Literal["proof01-summary-measurement-v1"]
-    export_method: Literal["scripts/export_evidence.py"]
+    source_repository: Literal["vantablade-ai/performance-data-reliability-engine", "local-sandbox"]
+    source_commit: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")] | None
+    contract_version: Literal["proof01-summary-measurement-v1", "sandbox-measurement-v1"]
+    export_method: Literal["scripts/export_evidence.py", "engine/sandbox.py"]
     import_version: Version
     summary: Summary
     views: list[MeasurementView] = Field(max_length=600)
@@ -230,6 +230,19 @@ class ImportedEvidence(Model):
 
     @model_validator(mode="after")
     def check(self):
+        if self.source_repository == "local-sandbox":
+            if (
+                self.source_commit is not None
+                or self.contract_version != "sandbox-measurement-v1"
+                or self.export_method != "engine/sandbox.py"
+            ):
+                raise ValueError("invalid_sandbox_provenance")
+        elif (
+            self.source_commit is None
+            or self.contract_version != "proof01-summary-measurement-v1"
+            or self.export_method != "scripts/export_evidence.py"
+        ):
+            raise ValueError("invalid_upstream_provenance")
         identity = (self.summary.tenant, self.summary.athlete, self.summary.session)
         records = {(r.source.provider, r.source.record): r.source for r in self.records}
         unique([(r.source.provider, r.source.record) for r in self.records])
