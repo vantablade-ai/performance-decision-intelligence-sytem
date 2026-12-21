@@ -584,18 +584,23 @@ class Engine:
     def revoke(self, scope, actor, reviewer):
         with self.store.connection(write=True) as db:
             self.authorize(db, scope, actor)
+            # Only the primary synthetic coach administers assignments, not every reviewer.
+            if actor != "coach" or actor == reviewer:
+                self.audit(db, scope, actor, "authorization_failure", "revocation_not_authorized")
+                raise Refusal("revocation_not_authorized", 403)
             if not db.execute(
                 "SELECT 1 FROM assignments WHERE tenant=? AND athlete=? AND actor=?",
                 (*scope, reviewer),
             ).fetchone():
                 raise Refusal("reviewer_not_found", 404)
             db.execute(
-                "UPDATE actors SET active=0 WHERE tenant=? AND actor=?", (scope[0], reviewer)
+                "DELETE FROM assignments WHERE tenant=? AND athlete=? AND actor=?",
+                (*scope, reviewer),
             )
             self.audit(db, scope, actor, "reviewer_revocation", "revoked", reviewer=reviewer)
             for row in db.execute(
-                "SELECT athlete,decision_id FROM approvals WHERE tenant=? AND reviewer=?",
-                (scope[0], reviewer),
+                "SELECT athlete,decision_id FROM approvals WHERE tenant=? AND athlete=? AND reviewer=?",
+                (*scope, reviewer),
             ).fetchall():
                 target = (scope[0], row["athlete"])
                 if self.decision(db, target, row["decision_id"]).state == "APPROVED":
