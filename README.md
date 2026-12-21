@@ -46,6 +46,12 @@ make run
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Use **Historical evidence correction**, start an isolated scenario, generate analysis, approve the proposal, import the historical correction and attempt execution. Watch the evidence, decision state, unchanged future plan and audit timeline. Generate a new analysis to inspect the corrected evidence. For the valid scenario, select **Valid execution & replay**, generate, approve, execute and replay. The real backend updates the displayed receipt and version.
 
+### Interactive training sandbox
+
+Select **Customize training** to open the editor. Set the prescribed weight (0–500 kg), 1–12 sets, 1–100 prescribed repetitions per set, permitted increase and whether all velocities must be measured. Enter the actual load, reps, velocity and measurement quality for every set. **Start new custom scenario** creates an isolated synthetic plan and evidence stream; it does not alter the original Proof 01 exports. Use **Match prescribed load & reps** to populate a fully completed session, then vary individual measurements.
+
+After analysis and approval, edit actual measurements and select **Apply measurement revision**. The backend preserves prior source revisions, recalculates observations and invalidates affected outstanding approvals. Changing prescribed sets, repetitions, weight or policy requires starting another custom scenario. The fixed historical velocity reference is at 100 kg; other loads do not get a fabricated baseline. A revised measurement does not automatically change the training plan.
+
 The UI displays synthetic athlete session context, measured set completion, volume load and velocity, source revisions, deterministic reference observations, constrained AI interpretation and uncertainty, exact action, approval and proof of execution, audit and actual evaluation summary. All assets are local. The demo uses a visibly labeled fixed synthetic clock for repeatable results; freshness and expiry refer to that clock rather than wall-clock time. The active scenario is distinct from the dropdown selection until the operator starts an isolated scenario.
 
 ## Architecture
