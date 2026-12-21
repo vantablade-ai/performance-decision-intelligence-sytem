@@ -40,7 +40,9 @@ class MockProvider:
         else:
             classification, interpretation, action = (
                 "NO_CHANGE",
-                "completion_criteria_unmet" if not snapshot.analytics.complete else "review_context",
+                "completion_criteria_unmet"
+                if not snapshot.analytics.complete
+                else "review_context",
                 None,
             )
         return Interpretation(
