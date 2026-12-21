@@ -173,6 +173,9 @@ class Engine:
                 return {"status": "stale", "fingerprint": old["fingerprint"]}
             if old:
                 prior = ImportedEvidence.model_validate_json(old["body"])
+                if prior.source_repository != evidence.source_repository:
+                    self.audit(db, scope, actor, "evidence_rejected", "source_stream_mismatch")
+                    raise Refusal("source_stream_mismatch")
                 history = {
                     (r.source.provider, r.source.record, r.source.revision): r.source
                     for r in evidence.revisions
