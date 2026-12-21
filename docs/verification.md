@@ -16,7 +16,7 @@ Local verification on 2026-12-20. Python 3.14.4, Linux. All mandatory checks use
 | Actual ASGI requests | Five API integration tests exercised health/ready, OpenAPI, authorization, evidence import/correction and history, approval, rejection by stale/current state, successful execution/replay, receipts and audit, revisions, request bounds, static HTML/CSS/JS, evaluation retrieval, and isolated reset. No sockets required. |
 | Loopback request | Python TCP socket creation/connect returned `PermissionError: [Errno 1] Operation not permitted`. |
 | Headless browser | Cached Chromium headless binary found, but launch failed due missing system libraries (`libnspr4.so`, `libnss3.so`, `libnssutil3.so`, `libasound.so.2`). Combined with socket restriction, a real browser render/interaction could not be verified. |
-| GitHub Actions | Configured a fresh-install/verification matrix for Python 3.11, 3.12, 3.13 and 3.14. Remote CI has not been executed because pushing was outside scope. The selected mandatory dependencies match Proof 01's matrix-verified direct versions. |
+| GitHub Actions | Configured a fresh-install/verification matrix for Python 3.11, 3.12, 3.13 and 3.14. After the original push, [run #1](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions/runs/50652768441) succeeded on all four Python versions, including fresh installation, tests, demo, evaluation and committed-output checks. The selected mandatory dependencies match Proof 01's matrix-verified direct versions. |
 
 ## Local dependencies
 
@@ -30,12 +30,16 @@ Local verification on 2026-12-20. Python 3.14.4, Linux. All mandatory checks use
 | Ruff | 0.17.3 |
 | Optional OpenAI SDK | 2.8.1 pinned; SDK installation/live API unverified |
 
-Relevant installed transitive versions: Starlette 1.10.0, AnyIO 4.15.1, pydantic-core 2.50.1, HTTPcore 1.0.9, uvloop 0.23.0, h11 0.16.0. Direct dependencies are pinned for reproducible installation on Linux/WSL. Installation in a fresh environment with index access remains an operator/CI verification item.
+Relevant installed transitive versions: Starlette 1.10.0, AnyIO 4.15.1, pydantic-core 2.50.1, HTTPcore 1.0.9, uvloop 0.23.0, h11 0.16.0. Direct dependencies are pinned for reproducible installation on Linux/WSL. Fresh installation was subsequently confirmed in the original four-version CI run.
 
 ## Test inventory
 
-87 collected tests. 14 scripted-adversarial provider tests (including a fake OpenAI SDK test), 5 actual FastAPI ASGI integration tests, 1 independent evaluation harness test, 33 transactional lifecycle tests including A–I, and 34 contract and analytics tests. All passed. Key invariants include competing execution with a thread barrier, four equivalent concurrent executions, failure trigger after plan version insertion, persisted state after rollback and retry, immutable history and state transitions enforced in SQLite, reopen integrity/foreign key/WAL checks, and precise expected output for initial, corrected, tombstone and estimated-repetition exports.
+Original implementation: 87 collected tests. 14 scripted-adversarial provider tests (including a fake OpenAI SDK test), 5 actual FastAPI ASGI integration tests, 1 independent evaluation harness test, 33 transactional lifecycle tests including A–I, and 34 contract and analytics tests. All passed. Key invariants include competing execution with a thread barrier, four equivalent concurrent executions, failure trigger after plan version insertion, persisted state after rollback and retry, immutable history and state transitions enforced in SQLite, reopen integrity/foreign key/WAL checks, and precise expected output for initial, corrected, tombstone and estimated-repetition exports.
 
 ASGI tests use HTTPX transport and poll the task for worker completion in environments that restrict asyncio socketpair notification. All semantic assertions are on actual ASGI response and persisted state. The browser assets are local and the JavaScript uses DOM text insertion and real backend routes. No actual visual screenshot or browser automation result is claimed.
 
-Fresh installation, full CI matrix and real browser checks are pending access to a compatible package index and browser/system networking environment. Live model evaluation was not performed. All implemented mandatory safety scenarios are verified offline.
+Original fresh installation and full CI matrix are confirmed by the linked run. The operator subsequently supplied a screenshot showing the rendered dashboard and corrected evidence (2,200 kg-reps, 2/3 completed sets, unchanged 100 kg plan). Full interactive browser verification remains pending. Live model evaluation was not performed. All implemented mandatory safety scenarios are verified offline.
+
+## Focused refinement pass
+
+Added seven interpretation regression cases and one scoped reviewer-administration regression test. The original 87-test local result is retained as historical evidence; the refinement branch's own CI must establish the updated result. The existing 26 evaluation cases and nine lifecycle scenarios remain unchanged. See the [Actions history](https://github.com/vantablade-ai/performance-decision-intelligence-engine/actions) for commit-specific verification. No live model calls were made.
