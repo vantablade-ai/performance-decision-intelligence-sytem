@@ -6,6 +6,7 @@ const headers = {"X-Demo-Key": "demo-coach-key", "Content-Type": "application/js
 let decision = null;
 let snapshot = null;
 let busy = false;
+let activeScenario = null;
 
 async function api(path, method = "GET", body) {
   const response = await fetch(path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body)});
@@ -40,22 +41,27 @@ function showMessage(text, error = false) {
 function buttons() {
   const pending = decision?.state === "PENDING_APPROVAL";
   const approved = decision?.approval != null;
-  for (const id of ["reset", "analyze", "correct"]) $(id).disabled = busy;
+  for (const id of ["reset", "analyze"]) $(id).disabled = busy;
+  $("correct").disabled = busy || !snapshot || activeScenario === "success" || snapshot.evidence.import_version >= 2;
   $("approve").disabled = busy || !pending;
   $("reject").disabled = busy || !pending;
   // A stale approval remains available for the operator to explicitly test execution rejection.
   $("execute").disabled = busy || !approved;
-  $("execute").textContent = decision?.state === "APPLIED" ? "Replay execution request" : "Execute approved action";
+  $("execute").textContent = decision?.state === "APPLIED" ? "Replay execution request" :
+    decision?.state === "STALE" ? "Test stale execution (blocked)" : "Execute approved action";
 }
 function render() {
   $("volume").textContent = number(observation("volume-load"), 0);
   $("completion").textContent = number(observation("completed-sets"), 0) + " / " + snapshot.analytics.sets.length;
   $("coverage").textContent = number(100 * observation("known-set-coverage"), 0) + "% measured paired set coverage";
-  $("velocity").textContent = number(observation("mean-set-velocity")) + " m/s";
+  const velocity = observation("mean-set-velocity");
+  $("velocity").textContent = velocity == null ? "—" : number(velocity) + " m/s";
   $("baseline").textContent = "Reference " + number(observation("reference-velocity")) + " m/s · " + number(observation("reference-count"), 0) + " samples";
   $("plan-load").textContent = number(snapshot.plan.load_kg) + " kg";
   $("plan-context").textContent = "Plan v" + snapshot.plan.version + " · " + snapshot.plan.sets + " × " + snapshot.plan.reps;
   $("evidence-version").textContent = "Import v" + snapshot.evidence.import_version;
+  $("clock").textContent = "Fixed synthetic clock · " + new Date(snapshot.captured_at).toISOString().replace("T", " ").replace(".000Z", " UTC");
+  $("active-scenario").textContent = "Current context: " + (activeScenario === "correction" ? "historical correction" : activeScenario === "success" ? "valid execution & replay" : "saved local session");
   $("sets").replaceChildren();
   $("set-table").replaceChildren();
   for (const set of snapshot.analytics.sets) {
@@ -142,9 +148,11 @@ async function perform(action) {
   }
 }
 $("reset").addEventListener("click", () => perform(async () => {
-  await api("/demo/scenarios/" + $("scenario").value,"POST");
+  const selected = $("scenario").value;
+  await api("/demo/scenarios/" + selected,"POST");
+  activeScenario = selected;
   showMessage("New isolated synthetic scenario ready.");
-  $("correction-explainer").textContent = $("scenario").value === "correction" ?
+  $("correction-explainer").textContent = activeScenario === "correction" ?
     "After approval, import the corrected third set and attempt execution." :
     "Generate, approve, execute and replay the same request. Plan version should advance once.";
 }));
